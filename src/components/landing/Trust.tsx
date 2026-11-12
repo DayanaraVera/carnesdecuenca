@@ -1,5 +1,5 @@
 import { Quote, Star } from "lucide-react";
-import logo from "@/assets/logo-res-cuenca.png";
+import logoAsset from "@/assets/logo-res-cuenca.png.asset.json";
 
 const STATS = [
   { value: "+15", label: "años en el mercado local" },
@@ -34,7 +34,7 @@ export function Trust() {
             <div className="relative">
               <div className="absolute inset-0 rounded-full bg-primary/25 blur-3xl" />
               <img
-                src={logo}
+                src={logoAsset.url}
                 alt="Logotipo oficial: cabeza de res con las cúpulas de Cuenca"
                 width={512}
                 height={512}

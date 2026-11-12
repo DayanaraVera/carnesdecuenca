@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import logo from "@/assets/logo-res-cuenca.png";
+import logoAsset from "@/assets/logo-res-cuenca.png.asset.json";
 import { cn } from "@/lib/utils";
 import { QuoteButton } from "./QuoteButton";
 
@@ -32,7 +32,7 @@ export function SiteHeader() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo} alt="Logo Las Mejores Carnes de Cuenca" width={44} height={44} className="h-11 w-11" />
+          <img src={logoAsset.url} alt="Logo Las Mejores Carnes de Cuenca" width={44} height={44} className="h-11 w-11" />
           <span className="hidden leading-tight sm:block">
             <span className="font-display block text-lg">Las Mejores Carnes</span>
             <span className="eyebrow block text-[0.6rem] text-primary-glow">de Cuenca</span>

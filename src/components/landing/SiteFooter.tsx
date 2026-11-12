@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Clock, MapPin } from "lucide-react";
-import logo from "@/assets/logo-res-cuenca.png";
+import logoAsset from "@/assets/logo-res-cuenca.png.asset.json";
 import { BUSINESS_HOURS, LOCATION, SOCIAL_LINKS } from "@/lib/contact";
 import { FacebookIcon, InstagramIcon, TikTokIcon } from "./BrandIcons";
 import { CuencaSkyline } from "./CuencaSkyline";
@@ -28,7 +28,7 @@ export function SiteFooter() {
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3">
-              <img src={logo} alt="" width={56} height={56} loading="lazy" className="h-14 w-14" />
+              <img src={logoAsset.url} alt="" width={56} height={56} loading="lazy" className="h-14 w-14" />
               <div>
                 <p className="font-display text-xl">Las Mejores Carnes de Cuenca</p>
                 <p className="font-serif italic text-muted-foreground">Del campo a tu mesa</p>
