@@ -33,3 +33,4 @@ use the editor.
 
 - All quote/contact CTAs must use `whatsappLink()` from `src/lib/contact.ts`; contact details (WhatsApp number, socials, hours) live only in that file so they change in one place.
 - Landing sections live in `src/components/landing/`; shared header, footer and floating WhatsApp button are mounted in `src/routes/__root.tsx` so every page has the CTA.
+- Decorative motion must stay light and must fall back to fully visible content under `prefers-reduced-motion`; use the shared `Reveal` wrapper and the reveal/edge utilities in `src/styles.css` instead of one-off animations.

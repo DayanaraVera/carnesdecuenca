@@ -100,6 +100,11 @@
   --shadow-elegant: 0 30px 60px -30px oklch(0 0 0 / 70%);
   --shadow-paper: 0 20px 40px -24px oklch(0.17 0.008 30 / 35%);
 
+  /* Light section transitions */
+  --ease-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --reveal-distance: 22px;
+  --reveal-duration: 0.75s;
+
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -218,4 +223,115 @@
 }
 @utility animate-pulse-ring {
   animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ---------- Light transitions between sections ---------- */
+
+/* Content eases in the first time it scrolls into view (see Reveal.tsx). */
+@utility reveal-up {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition:
+    opacity var(--reveal-duration) var(--ease-reveal),
+    transform var(--reveal-duration) var(--ease-reveal);
+  transition-delay: var(--reveal-delay, 0ms);
+  &[data-reveal="in"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@utility reveal-fade {
+  opacity: 0;
+  transition: opacity var(--reveal-duration) var(--ease-reveal);
+  transition-delay: var(--reveal-delay, 0ms);
+  &[data-reveal="in"] {
+    opacity: 1;
+  }
+}
+@utility reveal-left {
+  opacity: 0;
+  transform: translateX(calc(var(--reveal-distance) * -1));
+  transition:
+    opacity var(--reveal-duration) var(--ease-reveal),
+    transform var(--reveal-duration) var(--ease-reveal);
+  transition-delay: var(--reveal-delay, 0ms);
+  &[data-reveal="in"] {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@utility reveal-right {
+  opacity: 0;
+  transform: translateX(var(--reveal-distance));
+  transition:
+    opacity var(--reveal-duration) var(--ease-reveal),
+    transform var(--reveal-duration) var(--ease-reveal);
+  transition-delay: var(--reveal-delay, 0ms);
+  &[data-reveal="in"] {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@utility reveal-scale {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity var(--reveal-duration) var(--ease-reveal),
+    transform var(--reveal-duration) var(--ease-reveal);
+  transition-delay: var(--reveal-delay, 0ms);
+  &[data-reveal="in"] {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Soft seam where one surface hands off to the next: a hairline plus a short fade. */
+@utility edge-from-dark {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 5rem;
+    pointer-events: none;
+    background-image:
+      linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 55%, transparent), transparent),
+      linear-gradient(180deg, oklch(0.1 0.005 30 / 14%), transparent);
+    background-size:
+      100% 1px,
+      100% 100%;
+    background-repeat: no-repeat;
+  }
+}
+@utility edge-from-light {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 5rem;
+    pointer-events: none;
+    background-image:
+      linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 45%, transparent), transparent),
+      linear-gradient(180deg, oklch(0.96 0.012 75 / 12%), transparent);
+    background-size:
+      100% 1px,
+      100% 100%;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Keep everything readable when the visitor asks for less movement. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .reveal-fade,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

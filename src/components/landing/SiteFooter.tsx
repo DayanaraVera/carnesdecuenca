@@ -5,6 +5,7 @@ import { BUSINESS_HOURS, LOCATION, SOCIAL_LINKS } from "@/lib/contact";
 import { FacebookIcon, InstagramIcon, TikTokIcon } from "./BrandIcons";
 import { CuencaSkyline } from "./CuencaSkyline";
 import { QuoteButton } from "./QuoteButton";
+import { Reveal } from "./Reveal";
 
 const SOCIALS = [
   { href: SOCIAL_LINKS.facebook, label: "Facebook", Icon: FacebookIcon },
@@ -14,18 +15,18 @@ const SOCIALS = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative bg-ink">
+    <footer className="edge-from-light relative bg-ink">
       <CuencaSkyline className="h-20 sm:h-28" />
 
       <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-border pb-14 md:flex-row md:items-center">
+        <Reveal className="flex flex-col items-start justify-between gap-8 border-b border-border pb-14 md:flex-row md:items-center">
           <h2 className="font-display max-w-xl text-4xl sm:text-5xl">
             ¿Listo para tu próximo <span className="text-primary-glow">asado</span>?
           </h2>
           <QuoteButton label="Escríbenos por WhatsApp" />
-        </div>
+        </Reveal>
 
-        <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal delay={140} className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3">
               <img src={logoAsset.url} alt="" width={56} height={56} loading="lazy" className="h-14 w-14" />
@@ -72,7 +73,7 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
-        </div>
+        </Reveal>
 
         <div className="flex flex-col gap-4 border-t border-border pb-24 pt-8 text-sm text-muted-foreground sm:flex-row sm:pr-24 sm:pb-8 sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Las Mejores Carnes de Cuenca. Todos los derechos reservados.</p>
