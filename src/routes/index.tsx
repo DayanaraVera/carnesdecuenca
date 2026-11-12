@@ -1,23 +1,39 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Authority } from "@/components/landing/Authority";
+import { Catalog } from "@/components/landing/Catalog";
+import { Faq } from "@/components/landing/Faq";
+import { Hero } from "@/components/landing/Hero";
+import { Trust } from "@/components/landing/Trust";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Las Mejores Carnes de Cuenca | Del campo a tu mesa" },
+      {
+        name: "description",
+        content:
+          "Carnes de res, cerdo y paquetes para asados en Cuenca, Ecuador. Calidad, frescura y atención amable. Cotiza por WhatsApp.",
+      },
+      { property: "og:title", content: "Las Mejores Carnes de Cuenca | Del campo a tu mesa" },
+      {
+        property: "og:description",
+        content: "¡Calidad, frescura y sabor en cada corte! Cotiza tus carnes por WhatsApp en Cuenca.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main>
+      <Hero />
+      <Authority />
+      <Catalog />
+      <Trust />
+      <Faq />
+    </main>
   );
 }

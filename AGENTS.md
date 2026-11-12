@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All quote/contact CTAs must use `whatsappLink()` from `src/lib/contact.ts`; contact details (WhatsApp number, socials, hours) live only in that file so they change in one place.
+- Landing sections live in `src/components/landing/`; shared header, footer and floating WhatsApp button are mounted in `src/routes/__root.tsx` so every page has the CTA.
